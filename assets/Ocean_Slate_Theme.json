@@ -1,0 +1,61 @@
+{
+  "name": "Retail Revenue | Ocean & Slate",
+  "dataColors": [
+    "#087F82",
+    "#4E85C2",
+    "#EFAB58",
+    "#8BA5B9",
+    "#6558A5",
+    "#36A89F"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#15334B",
+  "tableAccent": "#087F82",
+  "visualStyles": {
+    "*": {
+      "*": {
+        "title": [
+          {
+            "fontFamily": "Segoe UI Semibold",
+            "fontSize": 13,
+            "fontColor": {
+              "solid": {
+                "color": "#15334B"
+              }
+            }
+          }
+        ],
+        "background": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "border": [
+          {
+            "show": false
+          }
+        ]
+      }
+    },
+    "page": {
+      "*": {
+        "background": [
+          {
+            "color": {
+              "solid": {
+                "color": "#EAF1F4"
+              }
+            },
+            "transparency": 0
+          }
+        ]
+      }
+    }
+  }
+}

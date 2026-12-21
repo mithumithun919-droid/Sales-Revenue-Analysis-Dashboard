@@ -1,0 +1,15 @@
+let
+    Source = Csv.Document(File.Contents("C:\YourFolder\Sales_Raw.csv"), [Delimiter=",", Columns=14, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+    Typed = Table.TransformColumnTypes(Headers, {{"Order ID", type text}, {"Order Date", type date}, {"Customer ID", type text}, {"Segment", type text}, {"Region", type text}, {"City", type text}, {"Channel", type text}, {"Category", type text}, {"Product", type text}, {"Quantity", Int64.Type}, {"Unit Price", Currency.Type}, {"Unit Cost", Currency.Type}, {"Discount Rate", type number}, {"Payment Method", type text}}, "en-US"),
+    Trimmed = Table.TransformColumns(Typed, {{"Order ID", Text.Trim, type text}, {"Customer ID", Text.Trim, type text}, {"Segment", Text.Trim, type text}, {"Region", Text.Trim, type text}, {"City", Text.Trim, type text}, {"Channel", Text.Trim, type text}, {"Category", Text.Trim, type text}, {"Product", Text.Trim, type text}, {"Payment Method", Text.Trim, type text}}),
+    UniqueOrders = Table.Distinct(Trimmed, {"Order ID"}),
+    Valid = Table.SelectRows(UniqueOrders, each [Quantity] > 0 and [Unit Price] > 0 and [Unit Cost] >= 0 and [Discount Rate] >= 0 and [Discount Rate] <= 1),
+    Month = Table.AddColumn(Valid, "Order Month", each Date.ToText([Order Date], "yyyy-MM", "en-US"), type text),
+    Gross = Table.AddColumn(Month, "Gross Sales", each Number.Round([Quantity]*[Unit Price],2), Currency.Type),
+    Discount = Table.AddColumn(Gross, "Discount Amount", each Number.Round([Gross Sales]*[Discount Rate],2), Currency.Type),
+    Revenue = Table.AddColumn(Discount, "Net Revenue", each [Gross Sales]-[Discount Amount], Currency.Type),
+    Cost = Table.AddColumn(Revenue, "Cost of Goods", each [Quantity]*[Unit Cost], Currency.Type),
+    Profit = Table.AddColumn(Cost, "Gross Profit", each [Net Revenue]-[Cost of Goods], Currency.Type)
+in
+    Profit

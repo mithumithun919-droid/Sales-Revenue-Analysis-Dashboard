@@ -1,0 +1,13 @@
+{
+  "raw_rows": 10090,
+  "clean_rows": 10000,
+  "duplicates_removed": 60,
+  "invalid_rows_removed": 30,
+  "clean_columns": 20,
+  "net_revenue_inr": 113870516.8,
+  "gross_profit_inr": 28884016.8,
+  "orders": 10000,
+  "units": 15662,
+  "customers": 3143,
+  "margin_pct": 25.37
+}

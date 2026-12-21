@@ -1,0 +1,25 @@
+Total Revenue = SUM(Sales[Net Revenue])
+
+Total Orders = DISTINCTCOUNT(Sales[Order ID])
+
+Units Sold = SUM(Sales[Quantity])
+
+Profit Margin = DIVIDE([Total Gross Profit], [Total Revenue])
+
+Total Customers = DISTINCTCOUNT(Sales[Customer ID])
+
+Average Order Value = DIVIDE([Total Revenue], [Total Orders])
+
+Discount Given = SUM(Sales[Discount Amount])
+
+Revenue (₹ lakh) = DIVIDE([Total Revenue], 100000)
+
+Profit (₹ lakh) = DIVIDE([Total Gross Profit], 100000)
+
+Revenue (₹ Cr) = DIVIDE([Total Revenue], 10000000)
+
+Profit (₹ Cr) = DIVIDE([Total Gross Profit], 10000000)
+
+Total Gross Profit = SUM(Sales[Gross Profit])
+
+Total Gross Sales = SUM(Sales[Gross Sales])
